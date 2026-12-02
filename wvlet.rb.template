@@ -1,20 +1,41 @@
 class Wvlet < Formula
-  desc "wvlet: A flow-style query language"
+  desc "Flow-style query language and engine"
   homepage "https://wvlet.org/wvlet"
-  url "https://github.com/wvlet/wvlet/releases/download/v${VERSION}/wvlet-cli-${VERSION}.tar.gz"
   version "${VERSION}"
-  sha256 "${SHA256}"
   license "Apache-2.0"
 
-  depends_on "openjdk@25"
+  # Each package bundles its own Java runtime
+  on_macos do
+    on_arm do
+      url "${URL}/wvlet-cli-${VERSION}-macos-arm64.tar.gz"
+      sha256 "${SHA256_MACOS_ARM64}"
+    end
+    on_intel do
+      url "${URL}/wvlet-cli-${VERSION}-macos-x64.tar.gz"
+      sha256 "${SHA256_MACOS_X64}"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "${URL}/wvlet-cli-${VERSION}-linux-arm64.tar.gz"
+      sha256 "${SHA256_LINUX_ARM64}"
+    end
+    on_intel do
+      url "${URL}/wvlet-cli-${VERSION}-linux-x64.tar.gz"
+      sha256 "${SHA256_LINUX_X64}"
+    end
+  end
 
   def install
     libexec.install Dir["*"]
-    bin.install Dir[libexec/"bin/*"]
-    bin.env_script_all_files(libexec/"bin", JAVA_HOME: Language::Java.overridable_java_home_env("25")[:JAVA_HOME])
+    bin.install_symlink libexec/"bin/wvlet", libexec/"bin/wv"
   end
 
   test do
-    system "#{bin}/wvlet"
+    # JAVA_HOME names no JDK, so this passes only on the bundled runtime
+    ENV["JAVA_HOME"] = testpath/"none"
+    output = shell_output("#{bin}/wvlet run 'from [[20],[22]] as t(x) agg x.sum as total'")
+    assert_match "42", output
   end
 end
