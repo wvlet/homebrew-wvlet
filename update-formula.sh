@@ -20,9 +20,8 @@ sha256_of() {
 
 # Assigned before they are exported, as export would hide a failure
 SHA256_MACOS_ARM64=$(sha256_of macos-arm64)
-SHA256_MACOS_X64=$(sha256_of macos-x64)
 SHA256_LINUX_ARM64=$(sha256_of linux-arm64)
 SHA256_LINUX_X64=$(sha256_of linux-x64)
-export SHA256_MACOS_ARM64 SHA256_MACOS_X64 SHA256_LINUX_ARM64 SHA256_LINUX_X64
+export SHA256_MACOS_ARM64 SHA256_LINUX_ARM64 SHA256_LINUX_X64
 
 envsubst < wvlet.rb.template

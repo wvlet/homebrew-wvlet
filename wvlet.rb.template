@@ -6,14 +6,10 @@ class Wvlet < Formula
 
   # Each package bundles its own Java runtime
   on_macos do
-    on_arm do
-      url "${URL}/wvlet-cli-${VERSION}-macos-arm64.tar.gz"
-      sha256 "${SHA256_MACOS_ARM64}"
-    end
-    on_intel do
-      url "${URL}/wvlet-cli-${VERSION}-macos-x64.tar.gz"
-      sha256 "${SHA256_MACOS_X64}"
-    end
+    # No Intel macOS package is released; brew stops there with an architecture message
+    depends_on arch: :arm64
+    url "${URL}/wvlet-cli-${VERSION}-macos-arm64.tar.gz"
+    sha256 "${SHA256_MACOS_ARM64}"
   end
 
   on_linux do
