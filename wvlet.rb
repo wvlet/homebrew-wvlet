@@ -1,25 +1,25 @@
 class Wvlet < Formula
   desc "Flow-style query language and engine"
   homepage "https://wvlet.org/wvlet"
-  version "2026.12.3"
+  version "2027.1.0"
   license "Apache-2.0"
 
   # Each package bundles its own Java runtime
   on_macos do
     # No Intel macOS package is released; brew stops there with an architecture message
     depends_on arch: :arm64
-    url "https://github.com/wvlet/wvlet/releases/download/v2026.12.3/wvlet-cli-2026.12.3-macos-arm64.tar.gz"
-    sha256 "a0219318f684d64deaf08fca0cb6966556756ba6da791cab293762a8ec58d505"
+    url "https://github.com/wvlet/wvlet/releases/download/v2027.1.0/wvlet-cli-2027.1.0-macos-arm64.tar.gz"
+    sha256 "f0d0e01cd7b0c864fbf1be6fc24aa1e62bf43d145c4610d3992856f14d36d631"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/wvlet/wvlet/releases/download/v2026.12.3/wvlet-cli-2026.12.3-linux-arm64.tar.gz"
-      sha256 "a079061d6b19f84dcbac34ff3dd6c7c11b62ce19a5471ac37cf473153e21ee9d"
+      url "https://github.com/wvlet/wvlet/releases/download/v2027.1.0/wvlet-cli-2027.1.0-linux-arm64.tar.gz"
+      sha256 "8ae4e44c3a5a4cb858e7394c8e07fffd376d4c36d94987ae450b0de519a91f19"
     end
     on_intel do
-      url "https://github.com/wvlet/wvlet/releases/download/v2026.12.3/wvlet-cli-2026.12.3-linux-x64.tar.gz"
-      sha256 "805a4b16c145f307db087be200afeea9fab05f530f18aec49fc25c6cc0f2aa2c"
+      url "https://github.com/wvlet/wvlet/releases/download/v2027.1.0/wvlet-cli-2027.1.0-linux-x64.tar.gz"
+      sha256 "e6be250498da2557c06b7b87b1f5ea1493fb88bae8472217ff3c0db14d5b02a4"
     end
   end
 
